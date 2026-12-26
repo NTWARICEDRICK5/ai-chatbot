@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Ollama Chat</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <main class="chat">
+      <header class="chat-header">
+        <h1>Local Ollama Chat</h1>
+        <p>A private conversation with your local model.</p>
+        <p class="disclaimer">
+          AI responses can be inaccurate. Verify important information before relying on it.
+        </p>
+      </header>
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <p class="welcome">Send a message to start chatting.</p>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <form id="chat-form" class="composer">
+        <label class="visually-hidden" for="message-input">Your message</label>
+        <input
+          id="message-input"
+          name="message"
+          type="text"
+          maxlength="1000"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        >
+        <button id="send-button" type="submit">Send</button>
+      </form>
+      <footer class="chat-footer">Developed by NTCED · Built with Llama</footer>
+    </main>
+  </body>
+</html>

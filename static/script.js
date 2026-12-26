@@ -11,6 +11,7 @@ function addMessage(role, text) {
   message.textContent = text;
   messages.append(message);
   messages.scrollTop = messages.scrollHeight;
+  return message;
 }
 
 form.addEventListener("submit", async (event) => {
@@ -33,10 +34,26 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({ session_id: sessionId, message }),
     });
     if (!response.ok) throw new Error("Chat request failed");
+    if (!response.body) throw new Error("Chat response has no body");
 
-    const data = await response.json();
-    if (typeof data.reply !== "string") throw new Error("Invalid chat response");
-    addMessage("assistant", data.reply);
+    const assistantMessage = addMessage("assistant", "");
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let receivedChunk = false;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      if (!receivedChunk) {
+        status.textContent = "";
+        receivedChunk = true;
+      }
+      assistantMessage.textContent += decoder.decode(value, { stream: true });
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    assistantMessage.textContent += decoder.decode();
     status.textContent = "";
   } catch {
     status.textContent = "Sorry, I couldn't reach the model. Please try again.";
